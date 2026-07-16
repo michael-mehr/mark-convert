@@ -16,7 +16,7 @@ cmake --build build
 ## Usage
 
 ```bash
-./build/mark-convert sample.md
+./build/mark-convert sample.md sample.html
 ```
 
 ## TODO
@@ -24,8 +24,8 @@ cmake --build build
 - [x] Emit actual HTML output instead of just printing block types (e.g. `<h1>`, `<p>`, `<pre><code>`)
 - [x] Write output to a file or stdout as HTML (`-o` flag or stdout redirection)
 - [x] Support inline formatting: bold (`**text**`), italics (`*text*`), inline code (`` `code` ``), links (`[text](url)`)
-- [ ] Support unordered and ordered lists
-- [ ] Support blockquotes (`>`)
+- [x] Support unordered and ordered lists
+- [x] Support blockquotes (`>`)
 - [ ] Support horizontal rules (`---`, `***`)
 - [ ] Support images (`![alt](src)`)
 - [x] Fix `detectHeading`: heading level check (`level > 6`) happens one iteration too late, so `#######` is detected as a heading instead of being rejected
