@@ -190,8 +190,17 @@ std::vector<Block> parseBlocks(const std::vector<std::string> &lines)
   State state = State::Normal;
   std::vector<Block> blocks;
   Block b;
-  for (const std::string &l : lines)
+
+  auto closeBlock = [&]()
   {
+    blocks.push_back(b);
+    b = Block{};
+    state = State::Normal;
+  };
+
+  for (size_t i = 0; i < lines.size();)
+  {
+    const std::string &l = lines[i];
     std::string content = l;
     int level = 0;
     int quoteLevel = 0;
@@ -248,31 +257,25 @@ std::vector<Block> parseBlocks(const std::vector<std::string> &lines)
           b.type = BlockType::Paragraph;
         }
       }
+      i++;
     }
     else if (state == State::InParagraph)
     {
       if (l.empty())
       {
-        blocks.push_back(b);
-        b = Block{};
-        state = State::Normal;
+        closeBlock();
+        i++;
       }
       else
       {
         if (level > 0)
         {
-          blocks.push_back(b);
-          b = Block{};
-          b.lines.push_back(content);
-          b.headingLevel = level;
-          b.type = BlockType::Heading;
-          blocks.push_back(b);
-          b = Block{};
-          state = State::Normal;
+          closeBlock();
         }
         else
         {
           b.lines.push_back(trim(l));
+          i++;
         }
       }
     }
@@ -280,40 +283,37 @@ std::vector<Block> parseBlocks(const std::vector<std::string> &lines)
     {
       if (detectCodeBlock(l))
       {
-        blocks.push_back(b);
-        b = Block{};
-        state = State::Normal;
+        closeBlock();
+        i++;
       }
       else
       {
         b.lines.push_back(l);
+        i++;
       }
     }
     else if (state == State::InUnorderedList) {
       if (detectUnorderedListItem(l)) {
         b.lines.push_back(l.substr(2));
+        i++;
       } else {
-        blocks.push_back(b);
-        b = Block{};
-        state = State::Normal;
+        closeBlock();
       }
     }
     else if (state == State::InOrderedList) {
       if (detectOrderedListItem(l, content)) {
         b.lines.push_back(content);
+        i++;
       } else {
-        blocks.push_back(b);
-        b = Block{};
-        state = State::Normal;
+        closeBlock();
       }
     }
     else if (state == State::InQuoteBlock) {
       if (detectQuoteBlock(l, content, quoteLevel)) {
         b.lines.push_back(content);
+        i++;
       } else {
-        blocks.push_back(b);
-        b = Block{};
-        state = State::Normal;
+        closeBlock();
       }
     }
   }
