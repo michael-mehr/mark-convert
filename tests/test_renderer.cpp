@@ -31,6 +31,20 @@ static Block makeUnorderedList(std::vector<std::string> lines) {
     return b;
 }
 
+static Block makeOrderedList(std::vector<std::string> lines) {
+    Block b;
+    b.type = BlockType::OrderedList;
+    b.lines = std::move(lines);
+    return b;
+}
+
+static Block makeQuoteBlock(std::vector<std::string> lines) {
+    Block b;
+    b.type = BlockType::QuoteBlock;
+    b.lines = std::move(lines);
+    return b;
+}
+
 // escapeHTML
 
 TEST_CASE("escapeHTML escapes &, <, >") {
@@ -119,6 +133,38 @@ TEST_CASE("renderCodeBlock preserves multiple lines") {
 TEST_CASE("renderUnorderedList wraps block in <ul> and wraps each line in <li>") {
     auto result = renderUnorderedList(makeUnorderedList({"list1", "list2", "list3"}));
     CHECK(result == "<ul>\n<li>list1</li>\n<li>list2</li>\n<li>list3</li>\n</ul> \n");
+}
+
+
+
+// renderOrderedList
+
+TEST_CASE("renderOrderedList wraps block in <ol> and wraps each line in <li>") {
+    auto result = renderOrderedList(makeOrderedList({"list1", "list2", "list3"}));
+    CHECK(result == "<ol>\n<li>list1</li>\n<li>list2</li>\n<li>list3</li>\n</ol>\n");
+}
+
+TEST_CASE("renderOrderedList handles a single item") {
+    auto result = renderOrderedList(makeOrderedList({"only"}));
+    CHECK(result == "<ol>\n<li>only</li>\n</ol>\n");
+}
+
+// renderQuoteBlock
+
+TEST_CASE("renderQuoteBlock wraps block in <blockquote> and wraps each line in <p> with inline formatting") {
+    auto result = renderQuoteBlock(makeQuoteBlock({"quote1", "quote2"}));
+    CHECK(result == "<blockquote>\n<p>quote1</p>\n<p>quote2</p>\n</blockquote> \n");
+}
+
+TEST_CASE("renderQuoteBlock applies inline formatting to each line") {
+    auto result = renderQuoteBlock(makeQuoteBlock({"**bold**"}));
+    CHECK(result == "<blockquote>\n<p><strong>bold</strong></p>\n</blockquote> \n");
+}
+
+// renderHorizontalRule
+
+TEST_CASE("renderHorizontalRule returns an <hr> tag") {
+    CHECK(renderHorizontalRule() == "<hr>\n");
 }
 
 // renderHTML

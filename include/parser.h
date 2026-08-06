@@ -5,6 +5,7 @@
 
 #include "block.h"
 
+std::string trim(const std::string &line);
 int detectHeading(const std::string &line, std::string &content);
 bool detectCodeBlock(const std::string &line);
 bool detectUnorderedListItem(const std::string &line);

@@ -1,6 +1,23 @@
 #include "parser.h"
 
 /**
+ * @brief Strips leading and trailing whitespace (spaces and tabs) from a line.
+ *
+ * @param line The raw input line.
+ * @return The line with leading/trailing whitespace removed.
+ */
+std::string trim(const std::string &line)
+{
+  size_t start = line.find_first_not_of(" \t");
+  if (start == std::string::npos)
+  {
+    return "";
+  }
+  size_t end = line.find_last_not_of(" \t");
+  return line.substr(start, end - start + 1);
+}
+
+/**
  * @brief Detects whether a line is an ATX-style heading (`#` through `######`).
  *
  * @param line    The raw input line.
@@ -154,6 +171,8 @@ bool detectHorizontalRule(const std::string& line) {
   return false;
 }
 
+
+
 /**
  * @brief Groups raw file lines into a sequence of structural Markdown Blocks.
  *
@@ -225,7 +244,7 @@ std::vector<Block> parseBlocks(const std::vector<std::string> &lines)
         else
         {
           state = State::InParagraph;
-          b.lines.push_back(l);
+          b.lines.push_back(trim(l));
           b.type = BlockType::Paragraph;
         }
       }
@@ -253,7 +272,7 @@ std::vector<Block> parseBlocks(const std::vector<std::string> &lines)
         }
         else
         {
-          b.lines.push_back(l);
+          b.lines.push_back(trim(l));
         }
       }
     }
@@ -299,7 +318,7 @@ std::vector<Block> parseBlocks(const std::vector<std::string> &lines)
     }
   }
 
-  if (state != State::Normal && !b.lines.empty())
+  if (state != State::Normal)
   {
     blocks.push_back(b);
   }

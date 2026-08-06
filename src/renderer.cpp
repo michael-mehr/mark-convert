@@ -77,6 +77,22 @@ std::string inlineFormat(const std::string &s)
         continue;
       }
     }
+    else if (s[i] == '!' && i + 1 < s.size() && s[i + 1] == '[')
+    {
+      size_t textEnd = s.find(']', i + 2);
+      if (textEnd != std::string::npos && textEnd + 1 < s.size() && s[textEnd + 1] == '(')
+      {
+        size_t urlEnd = s.find(')', textEnd + 2);
+        if (urlEnd != std::string::npos)
+        {
+          std::string alt = s.substr(i + 2, textEnd - i - 2);
+          std::string src = s.substr(textEnd + 2, urlEnd - textEnd - 2);
+          out += "<img src=\"" + src + "\" alt=\"" + alt + "\">";
+          i = urlEnd + 1;
+          continue;
+        }
+      }
+    }
     else if (s[i] == '[')
     {
       size_t textEnd = s.find(']', i + 1);

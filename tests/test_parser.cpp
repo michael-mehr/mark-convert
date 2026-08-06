@@ -105,6 +105,25 @@ TEST_CASE("detectQuoteBlock returns false for non-quote lines") {
     CHECK(detectQuoteBlock("plain text", content, level) == false);
 }
 
+// detectHorizontalRule
+
+TEST_CASE("detectHorizontalRule returns true for --- and *** lines") {
+    CHECK(detectHorizontalRule("---") == true);
+    CHECK(detectHorizontalRule("***") == true);
+    CHECK(detectHorizontalRule("---  ") == true);
+    CHECK(detectHorizontalRule("***   ") == true);
+}
+
+TEST_CASE("detectHorizontalRule returns false for non-matching lines") {
+    CHECK(detectHorizontalRule("") == false);
+    CHECK(detectHorizontalRule("--") == false);
+    CHECK(detectHorizontalRule("**") == false);
+    CHECK(detectHorizontalRule("plain text") == false);
+    CHECK(detectHorizontalRule("---a") == false);
+    CHECK(detectHorizontalRule("*** text") == false);
+    CHECK(detectHorizontalRule("- - -") == false);
+}
+
 // parseBlocks
 
 TEST_CASE("parseBlocks produces a single paragraph block") {

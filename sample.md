@@ -17,7 +17,7 @@ whaddup
 Hello World! 
 
 This line should have inline **bold** and *italics*,
-and it should also have inline `code` and even a [link](https://google.com/)
+and it should also have inline `code` and even a [link](https://google.com/) and even an image ![a](cat.png)
 
 This is a
 multiline
