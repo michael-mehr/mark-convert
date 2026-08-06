@@ -22,6 +22,9 @@ std::string escapeHTML(const std::string s)
     case '>':
       out += "&gt;";
       break;
+    case '"':
+      out += "&quot;";
+      break;
     default:
       out += c;
     }
@@ -62,7 +65,7 @@ std::string inlineFormat(const std::string &s)
       size_t end = s.find("**", i + 2);
       if (end != std::string::npos)
       {
-        out += "<strong>" + s.substr(i + 2, end - i - 2) + "</strong>";
+        out += "<strong>" + escapeHTML(s.substr(i + 2, end - i - 2)) + "</strong>";
         i = end + 2;
         continue;
       }
@@ -72,7 +75,7 @@ std::string inlineFormat(const std::string &s)
       size_t end = s.find('*', i + 1);
       if (end != std::string::npos)
       {
-        out += "<em>" + s.substr(i + 1, end - i - 1) + "</em>";
+        out += "<em>" + escapeHTML(s.substr(i + 1, end - i - 1)) + "</em>";
         i = end + 1;
         continue;
       }
@@ -85,8 +88,8 @@ std::string inlineFormat(const std::string &s)
         size_t urlEnd = s.find(')', textEnd + 2);
         if (urlEnd != std::string::npos)
         {
-          std::string alt = s.substr(i + 2, textEnd - i - 2);
-          std::string src = s.substr(textEnd + 2, urlEnd - textEnd - 2);
+          std::string alt = escapeHTML(s.substr(i + 2, textEnd - i - 2));
+          std::string src = escapeHTML(s.substr(textEnd + 2, urlEnd - textEnd - 2));
           out += "<img src=\"" + src + "\" alt=\"" + alt + "\">";
           i = urlEnd + 1;
           continue;
@@ -101,8 +104,8 @@ std::string inlineFormat(const std::string &s)
         size_t urlEnd = s.find(')', textEnd + 2);
         if (urlEnd != std::string::npos)
         {
-          std::string text = s.substr(i + 1, textEnd - i - 1);
-          std::string url = s.substr(textEnd + 2, urlEnd - textEnd - 2);
+          std::string text = escapeHTML(s.substr(i + 1, textEnd - i - 1));
+          std::string url = escapeHTML(s.substr(textEnd + 2, urlEnd - textEnd - 2));
           out += "<a href=\"" + url + "\">" + text + "</a>";
           i = urlEnd + 1;
           continue;
@@ -164,7 +167,7 @@ std::string renderCodeBlock(const Block &block)
   out += "<pre><code>\n";
   for (const std::string &l : block.lines)
   {
-    out += l + "\n";
+    out += escapeHTML(l) + "\n";
   }
   out += "</code></pre> \n";
   return out;
