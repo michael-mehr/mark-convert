@@ -16,7 +16,7 @@ whaddup
 
 Hello World! 
 
-This line should have inline **bold** and *italics*,
+This line should have inline **bold** and *italics*, using __both ways__ to _emphasize text_,
 and it should also have inline `code` and even a [link](https://google.com/) and even an image ![a](cat.png)
 
 This is a
