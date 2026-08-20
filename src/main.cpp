@@ -61,9 +61,15 @@ int writeHtmlFile(std::string& html, std::string& path) {
 }
 
 bool checkFileExts(std::string mdPath, std::string htmlPath) {
-  if (mdPath.substr(mdPath.size() - 3) == ".md" && htmlPath.substr(htmlPath.size() - 5) == ".html") {
-    return true;
+  if (mdPath.size() > 3 && htmlPath.size() > 5) {
+    if (mdPath.substr(mdPath.size() - 3) == ".md" && htmlPath.substr(htmlPath.size() - 5) == ".html") {
+      return true;
+    } else {
+      std::cerr << "Incorrect file extensions\n";
+      return false;
+    }
   } else {
+    std::cerr << "Incompatible filenames\n";
     return false;
   }
 }
