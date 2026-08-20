@@ -188,7 +188,7 @@ std::string renderUnorderedList(const Block &block)
   out += "<ul>\n";
   for (const std::string &l : block.lines)
   {
-    out += "<li>" + l + "</li>\n";
+    out += "<li>" + inlineFormat(l) + "</li>\n";
   }
   out += "</ul> \n";
   return out;
@@ -209,7 +209,7 @@ std::string renderOrderedList(const Block &block)
   out += "<ol>\n";
   for (const std::string &l : block.lines)
   {
-    out += "<li>" + l + "</li>\n";
+    out += "<li>" + inlineFormat(l) + "</li>\n";
   }
   out += "</ol>\n";
   return out;
