@@ -80,6 +80,26 @@ std::string inlineFormat(const std::string &s)
         continue;
       }
     }
+    else if (s[i] == '_' && i + 1 < s.size() && s[i + 1] == '_')
+    {
+      size_t end = s.find("__", i + 2);
+      if (end != std::string::npos)
+      {
+        out += "<strong>" + escapeHTML(s.substr(i + 2, end - i - 2)) + "</strong>";
+        i = end + 2;
+        continue;
+      }
+    }
+    else if (s[i] == '_')
+    {
+      size_t end = s.find('_', i + 1);
+      if (end != std::string::npos)
+      {
+        out += "<em>" + escapeHTML(s.substr(i + 1, end - i - 1)) + "</em>";
+        i = end + 1;
+        continue;
+      }
+    }
     else if (s[i] == '!' && i + 1 < s.size() && s[i + 1] == '[')
     {
       size_t textEnd = s.find(']', i + 2);
